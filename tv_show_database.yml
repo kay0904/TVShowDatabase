@@ -1,0 +1,92 @@
+#kayleigh Aherne Donovan - R00248935
+
+---
+project:
+  name: TV Show Database
+  description: A website for searching and managing TV shows
+
+database_specs:
+  name: PostgreSQL
+  version: "18.6"
+  server: localhost
+  database: tvshow
+  port: 5432
+  username: postgres
+  password: HIDDEN
+  prompt: "postgres=#"
+  tables:
+    - Users
+    - TV_Shows
+    - Payments
+
+web_development_specs:
+  language: Python
+  language_version: "3.11.9"
+  framework: Flask
+  framework_version: "Flask 3.1.2"
+  editor: Notepad++
+  editor_version: "v8.6 (64-bit)"
+
+front_end_specs:
+  technologies:
+    - HTML
+    - CSS
+    - Jinja2
+  purpose: Provide the website interface and user experience
+
+application_features:
+  - Home Page
+  - About Us
+  - User Registration
+  - User Login
+  - Search TV Shows
+  - Add TV Shows
+  - Payment Functionality
+
+testing_specs:
+  framework: Pytest
+  purpose: Run automated tests on application functionality
+  test_count: 13
+
+automation_specs:
+  database_initialisation: initialise_db.py
+  database_population: populate_db.py
+  dependency_management: requirements.txt
+
+version_control_specs:
+  name: Git
+  version: "2.56.0.2"
+  repository: TV-Show-Database
+  hosting: GitHub
+
+containerisation_specs:
+  name: Docker
+  version: "4.96.0.0"
+  purpose: Run the application in containers
+  files:
+    - Dockerfile
+    - docker-compose.yml
+
+pipeline_specs:
+  name: GitHub Actions
+  language: YAML
+  file_name: ci.yml
+  file_location: .github/workflows/ci.yml
+  editor: Notepad++
+  runner: windows-latest
+  triggers:
+    - push
+    - pull_request
+    - workflow_dispatch
+  steps:
+    - Checkout repository
+    - Set up Python
+    - Install dependencies
+    - Run tests with Pytest
+  purpose: Automate application testing through a CI pipeline
+
+documentation:
+  file: README.md
+  purpose: Provide project information and setup instructions
+
+...
