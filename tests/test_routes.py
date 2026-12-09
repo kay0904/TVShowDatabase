@@ -200,8 +200,11 @@ def test_payment_success(client, mock_db):
 )
 
 
-#Test method for checking an invalid subscription
-def test_payment_invalid_subscription(client):
+# Test method for checking an invalid subscription
+def test_payment_invalid_subscription(client, mock_db):
+
+    # Simulate the database returning no TV shows
+    mock_db.fetchall.return_value = []
 
     response = client.post(
         "/payment",
