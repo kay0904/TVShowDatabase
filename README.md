@@ -16,8 +16,10 @@ The project was developed as part of the INFO8021 DevOps Strategy and Automation
 - PostgreSQL
 - pgAdmin 4
 - GitHub
+- GitHub Actions
 - Docker
 - Pytest
+- YAML
 
 ## Website Features
 
@@ -40,19 +42,21 @@ The PostgreSQL database contains three tables:
 ## Project Structure
 
 - `app/` - Contains the Flask application.
-- `routes.py` - Contains the application routes and functionality.
-- `templates/` - Contains the HTML templates.
-- `static/` - Contains the CSS stylesheet.
+- `app/__init__.py` - Initialises the Flask application.
+- `app/routes.py` - Contains the application routes and functionality.
+- `app/templates/` - Contains the HTML templates for the website pages.
+- `app/static/` - Contains the CSS stylesheet.
 - `data/` - Contains the CSV files used to populate the database.
 - `tests/` - Contains automated application tests.
-- `tv_show_database.yml` - Contains the YAML pipeline.
+- `.github/workflows/ci.yml` - Contains the GitHub Actions CI pipeline.
+- `tv_show_database.yml` - Contains the project configuration information.
 - `initialise_db.py` - Initialises the database tables.
 - `populate_db.py` - Populates the database using CSV files.
 - `requirements.txt` - Lists the required Python packages.
 - `Dockerfile` - Defines the Docker image configuration.
 - `docker-compose.yml` - Defines the application and database services.
 - `.gitignore` - Excludes files such as environment variables and virtual environment folders from Git.
-- `.env` - Stores local environment variables and database credentials. This file should not be uploaded to GitHub.
+- `.env` - Stores local environment variables and database credentials. This file must not be uploaded to GitHub.
 - `README.md` - Provides project information and installation instructions.
 
 ## Installation and Setup
@@ -93,12 +97,13 @@ The PostgreSQL database contains three tables:
 
 ## DevOps Implementation
 
-The project includes DevOps practices and supporting files:
+The project includes the following DevOps practices and supporting technologies:
 
 - **Version Control:** Git and GitHub are used to manage project versions and source code.
 - **Automation:** Python scripts initialise the database and populate it with records.
-- **Continuous Integration:** A GitHub Actions YAML workflow is included in the repository.
-- **Testing:** Pytest is used to run automated tests on the application.
+- **Continuous Integration:** A GitHub Actions YAML workflow is used to automate the application testing process.
+- **Pipeline:** The `ci.yml` workflow is stored in `.github/workflows/`. It checks out the repository, sets up Python, installs dependencies and runs automated tests using Pytest.
+- **Testing:** Pytest is used to run automated tests on the application functionality.
 - **Containerisation:** A Dockerfile and Docker Compose configuration are included to define the application and PostgreSQL database environment.
 - **Dependency Management:** `requirements.txt` lists the Python packages required to run the application.
 - **Configuration Management:** Environment variables are used to manage database connection details and credentials.
@@ -106,6 +111,8 @@ The project includes DevOps practices and supporting files:
 ## Testing
 
 The application has been tested using Pytest to check its functionality. The automated test suite successfully passed all 13 tests.
+
+The GitHub Actions pipeline is configured to run the automated tests when changes are pushed to the main branch or when a pull request is made to the main branch. It also supports manual execution.
 
 ## Project Status
 
