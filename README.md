@@ -1,11 +1,13 @@
 # TVShowDatabase
 
 ## Project Description
-TV Show Database is a web application developed using
-Python, Flask and PostgreSQL. The application allows
-users to explore information about different TV shows.
+
+TV Show Database is a web application developed using Python, Flask and PostgreSQL. The application allows users to register and log in, search for TV shows, view information about shows and add new TV shows to the database. It also includes payment functionality for accessing premium features.
+
+The project was developed as part of the INFO8021 DevOps Strategy and Automation module at Munster Technological University (MTU).
 
 ## Technologies Used
+
 - Python
 - Flask
 - HTML
@@ -14,83 +16,101 @@ users to explore information about different TV shows.
 - PostgreSQL
 - pgAdmin 4
 - GitHub
+- Docker
+- Pytest
 
-## Website Pages
+## Website Features
+
 - **Home:** Introduces the application and its features.
 - **About Us:** Provides information about the application.
-- **Search TV Shows:** Allows users to search for TV shows
-  by title or genre using records from PostgreSQL.
-- **Login:** Allows registered users to log in.
-- **Register:** Provides a user registration form.
-- **Add TV Show:** Provides a page for adding TV shows.
-- **Payments:** Provides a page for payment functionality.
+- **Register:** Allows new users to create an account.
+- **Login:** Allows registered users to log in securely.
+- **Search TV Shows:** Allows users to search for TV shows by title or genre using records stored in PostgreSQL.
+- **Add TV Show:** Allows TV shows to be added to the database.
+- **Payments:** Provides payment functionality for premium access.
 
 ## Database
+
 The PostgreSQL database contains three tables:
 
-- **Users:** Stores user account information.
-- **TV_Shows:** Stores TV show information, including
-  title, genre, release date, seasons, episodes and rating.
+- **Users:** Stores registered user account information, including securely hashed passwords.
+- **TV_Shows:** Stores TV show information, including title, genre, release date, seasons, episodes and rating.
 - **Payments:** Stores payment records.
 
-## Project Files
-- `routes.py` - Flask application routes.
-- `__init__.py` - Initialises the Flask application.
-- `config.py` - Application configuration.
-- `initialise_db.py` - Creates the database and tables.
-- `populate_db.py` - Inserts database records.
-- `requirements.txt` - Required Python packages.
-- `README.md` - Project information and instructions.
+## Project Structure
 
-## Installation
+- `app/` - Contains the Flask application.
+- `routes.py` - Contains the application routes and functionality.
+- `templates/` - Contains the HTML templates.
+- `static/` - Contains the CSS stylesheet.
+- `data/` - Contains the CSV files used to populate the database.
+- `tests/` - Contains automated application tests.
+- `tv_show_database.yml` - Contains the YAML pipeline.
+- `initialise_db.py` - Initialises the database tables.
+- `populate_db.py` - Populates the database using CSV files.
+- `requirements.txt` - Lists the required Python packages.
+- `Dockerfile` - Defines the Docker image configuration.
+- `docker-compose.yml` - Defines the application and database services.
+- `.gitignore` - Excludes files such as environment variables and virtual environment folders from Git.
+- `.env` - Stores local environment variables and database credentials. This file should not be uploaded to GitHub.
+- `README.md` - Provides project information and installation instructions.
+
+## Installation and Setup
+
 1. Clone or download the repository.
 
 2. Install Python and PostgreSQL.
 
-3. Open Command Prompt in the project folder.
+3. Open Command Prompt in the project directory.
 
 4. Create a virtual environment:
-    python -m venv .venv
 
-5.Activate the virtual environment:
-  .venv\Scripts\activate
+   `python -m venv .venv`
 
-6.Install the required packages:
-  pip install -r requirements.txt
+5. Activate the virtual environment:
 
-7.Configure PostgreSQL and set the DB_PASSWORD environment variable to the password for the PostgreSQL user configured in the application.
+   `.venv\Scripts\activate`
 
-8.Create the database and tables:
-  python initialise_db.py
+6. Install the required packages:
 
-9.Populate the database:
-  python populate_db.py
+   `pip install -r requirements.txt`
 
-10.Start the Flask application:
-  python -m flask run
+7. Configure the PostgreSQL database and set the `DB_PASSWORD` environment variable to the password for the PostgreSQL user.
 
-11.Open the local website address displayed in the terminal.
+8. Initialise the database and create the required tables:
+
+   `python initialise_db.py`
+
+9. Populate the database using the CSV files:
+
+   `python populate_db.py`
+
+10. Start the Flask application:
+
+    `python -m flask run`
+
+11. Open the local website address displayed in the terminal.
+
+## DevOps Implementation
+
+The project includes DevOps practices and supporting files:
+
+- **Version Control:** Git and GitHub are used to manage project versions and source code.
+- **Automation:** Python scripts initialise the database and populate it with records.
+- **Continuous Integration:** A GitHub Actions YAML workflow is included in the repository.
+- **Testing:** Pytest is used to run automated tests on the application.
+- **Containerisation:** A Dockerfile and Docker Compose configuration are included to define the application and PostgreSQL database environment.
+- **Dependency Management:** `requirements.txt` lists the Python packages required to run the application.
+- **Configuration Management:** Environment variables are used to manage database connection details and credentials.
+
+## Testing
+
+The application has been tested using Pytest to check its functionality. The automated test suite successfully passed all 13 tests.
 
 ## Project Status
-The project is currently under development.
 
-The Home and About Us pages have been created.
-The Search TV Shows functionality has been connected
-to PostgreSQL, allowing users to search for TV shows
-by title or genre and the Login/Register functionality 
-has been created.
-
-Additional database functionalities are being
-developed and tested.
-
-## Future Development
-Future development will focus on:
-- Saving new user registrations to PostgreSQL.
-- Adding TV shows through the website.
-- Implementing payment functionality.
-- Improving website design and functionality.
+The TV Show Database application and its supporting DevOps files have been developed and tested. The project includes user registration and login, TV show searching, adding TV shows and payment functionality, alongside database automation, version control, continuous integration and testing.
 
 ## Developer
-Developed for the INFO8021 DevOps Strategy
-and Automation module at Munster Technological
-University (MTU).
+
+Developed for the INFO8021 DevOps Strategy and Automation module at Munster Technological University (MTU).
