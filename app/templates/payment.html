@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="payment-container">
+
+    <h1>TV Show Database</h1>
+    <h2>Payment Options</h2>
+
+    <p>Choose your subscription option below:</p>
+
+    <form method="POST" action="{{ url_for('payment') }}">
+
+        
+		<fieldset>
+			<legend>Subscription Information:</legend>
+
+			<label for="subscription">Subscription:</label>
+			<select name="subscription" id="subscription" required>
+				<option value="">-- Choose an option --</option>
+				<option value="Monthly Basic">Monthly Basic - €1.99</option>
+				<option value="Monthly Premium">Monthly Premium - €4.99</option>
+				<option value="Yearly Premium">Yearly Premium - €39.99</option>
+			</select>
+
+			<div class="subscription-details">
+
+				<p><strong>Monthly Basic (€1.99):</strong><br>
+				Search and browse TV shows and view basic information.</p>
+
+				<p><strong>Monthly Premium (€4.99):</strong><br>
+				Includes basic access plus additional premium TV show information.</p>
+
+				<p><strong>Yearly Premium (€39.99):</strong><br>
+				Enjoy all premium features for 12 months at a discounted price.</p>
+
+			</div>
+
+		</fieldset>
+
+        <fieldset>
+            <legend>TV Show Information:</legend>
+
+            <label for="show_id">Select TV Show:</label>
+            <select name="show_id" id="show_id" required>
+                <option value="">-- Choose a TV show --</option>
+                {% for show in shows %}
+                    <option value="{{ show[0] }}">{{ show[1] }}</option>
+                {% endfor %}
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>Payment Information:</legend>
+
+            <label for="cardholder">Cardholder Name:</label>
+            <input type="text" id="cardholder"
+                   placeholder="Enter cardholder name" required>
+
+            <label for="cardnumber">Card Number:</label>
+            <input type="text" id="cardnumber"
+                   placeholder="1234 5678 9012 3456"
+                   inputmode="numeric"
+                   maxlength="23"
+                   pattern="[0-9 ]{13,23}" required>
+
+            <label for="expiry">Expiry Date:</label>
+            <input type="month" id="expiry" required>
+
+            <label for="cvv">CVV:</label>
+            <input type="password" id="cvv"
+                   placeholder="123"
+                   inputmode="numeric"
+                   maxlength="4"
+                   pattern="[0-9]{3,4}" required>
+
+        </fieldset>
+
+        <button type="submit">Complete Payment</button>
+
+    </form>
+
+</div>
+
+{% endblock %}
