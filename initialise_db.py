@@ -1,52 +1,25 @@
 # Import packages to connect to PostgreSQL database
 import os
 import psycopg2
-from psycopg2 import sql
 
 # Connect to the database
-conn = psycopg2.connect(
-    database="postgres",
-    user="postgres",
-    password="your_password",
-    host="localhost",
-    port="5432"
-)
+# Use Docker connection if DATABASE_URL is available.
+# Otherwise, use the local PostgreSQL connection.
 
-# Allow database creation
-conn.autocommit = True
+database_url = os.environ.get("DATABASE_URL")
 
-# Create a cursor/pointer
-cur = conn.cursor()
-
-# Check if the database already exists
-cur.execute(
-    "SELECT 1 FROM pg_database WHERE dataname = %s;",
-    ("tvshow",)
-)
-
-# Create database if it does not exist
-if cur.fetchone() is None:
-    cur.execute(
-        sql.SQL("CREATE DATABASE {}").format(
-            sql.Identifier("tvshow")
-        )
-    )
-    print("Database created successfully!")
+if database_url:
+    conn = psycopg2.connect(database_url)
+    print("Connected to Docker PostgreSQL database!")
 else:
-    print("Database already exists!")
-
-# Close cursor and connection
-cur.close()
-conn.close()
-
-# Connect to the database
-conn = psycopg2.connect(
-    database="postgres",
-    user="postgres",
-    password="your_password",
-    host="localhost",
-    port="5432"
-)
+    conn = psycopg2.connect(
+        database="tvshow",
+        user="postgres",
+        password=os.environ["DB_PASSWORD"],
+        host="localhost",
+        port="5432"
+    )
+    print("Connected to local PostgreSQL database!")
 
 # Create a cursor/pointer
 cur = conn.cursor()
@@ -94,13 +67,12 @@ CREATE TABLE IF NOT EXISTS payments (
 """
 cur.execute(sql)
 
-# Commit the SQL code to the database
+# Commit the SQL statements
 conn.commit()
 
-# Close the cursor object
+# Close cursor and connection
 cur.close()
-
-# Close the database connection
 conn.close()
 
 print("Database tables created successfully!")
+
