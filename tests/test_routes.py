@@ -5,7 +5,16 @@ from werkzeug.security import generate_password_hash, check_password_hash
 #Test method for the TV Show Database homepage
 def test_index_page(client):
 
-    response = client.get('/')
+    response = client.get('/index')
+    
+    assert response.status_code == 200
+    assert b"TV Show Database" in response.data
+    
+    
+#Test method for the TV Show Database about us page
+def test_aboutus_page(client):
+
+    response = client.get('/aboutus')
     
     assert response.status_code == 200
     assert b"TV Show Database" in response.data
@@ -19,7 +28,7 @@ def test_login_page_loads(client):
     assert response.status_code == 200
     assert b"Sign In" in response.data
     
-# Test method for checking if the registration feature works
+#Test method for checking if the registration feature works
 def test_register_success(client, mock_db):
     # Simulate that the username and email do not already exist
     mock_db.fetchone.return_value = None
@@ -46,7 +55,42 @@ def test_register_success(client, mock_db):
     inserted_data = mock_db.execute.call_args_list[1][0][1]
     assert check_password_hash(inserted_data[3], "secretpassword")
 
-# Test method for checking if the login feature works
+#Test that registration is rejected when the password and confirmation password do not match.    
+def test_register_mismatch(client, mock_db):
+    response = client.post(
+        "/register",
+        data={
+            "username": "Jane",
+            "email": "jane@example.com",
+            "confirmemail": "jane@example.com",
+            "password": "secretpassword",
+            "confirmpassword": "differentpassword"
+        },
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
+    assert b"Passwords do not match" in response.data
+
+#Test that registration is rejected when the email and confirmation email do not match.
+def test_register_email_mismatch(client, mock_db):
+    response = client.post(
+        "/register",
+        data={
+            "username": "Jane",
+            "email": "jane@example.com",
+            "confirmemail": "different@example.com",
+            "password": "secretpassword",
+            "confirmpassword": "secretpassword"
+        },
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
+    assert b"Email addresses do not match" in response.data
+
+
+#Test method for checking if the login feature works
 def test_login_success(client, mock_db):
     # Simulate the database returning a user ID and hashed password
     hashed_pw = generate_password_hash("secretpassword")
@@ -125,28 +169,28 @@ def test_search_page_loads(client, mock_db):
 
 #Test method for searching for a TV show
 def test_search_tv_show(client, mock_db):
-    #Simulate the database returning a TV show
+    # Simulate the database returning a TV show
     mock_db.fetchall.return_value = [
         ("Breaking Bad", "Drama", "2008-01-20",
          5, 62, 9.5, "Bryan Cranston", False)
     ]
     
-    #Submit a search for Breaking Bad
+    # Submit a search for Breaking Bad
     response = client.get(
         "/search",
         query_string={"search": "Breaking Bad"}
     )
 
-    #Check that the search page loads successfully
+    # Check that the search page loads successfully
     assert response.status_code == 200
 
-    #Check that the database search was executed
+    # Check that the database search was executed
     mock_db.execute.assert_called_once()
 
-    #Check that the correct search term was used
+    # Check that the correct search term was used
     assert "Breaking Bad" in str(mock_db.execute.call_args)
 
-    #Check that the TV show appears in the results
+    # Check that the TV show appears in the results
     assert b"Breaking Bad" in response.data
 
 
@@ -184,7 +228,7 @@ def test_add_tv_show(client, mock_db):
     assert response.status_code == 200
     assert b"TV show added successfully!" in response.data
 
-    #Check that the database insert was executed
+    # Check that the database insert was executed
     mock_db.execute.assert_called_once()
 
 
@@ -204,7 +248,7 @@ def test_payment_page_loads(client, mock_db):
 #Test method for checking a successful simulated payment
 def test_payment_success(client, mock_db):
 
-    #Simulate a payment without a logged-in user
+    # Simulate a payment without a logged-in user
     response = client.post(
         "/payment",
         data={
@@ -224,7 +268,7 @@ def test_payment_success(client, mock_db):
 )
 
 
-# Test method for checking an invalid subscription
+#Test method for checking an invalid subscription
 def test_payment_invalid_subscription(client, mock_db):
 
     # Simulate the database returning no TV shows
