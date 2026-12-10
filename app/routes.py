@@ -265,7 +265,13 @@ def login():
             flash("Invalid username or password.")
 
     return render_template('login.html', title="Sign In", form=form)
-
+    
+#create an assocation for logout 
+@app.route("/logout")
+def logout():
+    session.clear()
+    flash("You have been logged out.")
+    return redirect(url_for("index"))
     
 #create the database connection
 def db_connect():
