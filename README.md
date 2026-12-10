@@ -93,9 +93,15 @@ The PostgreSQL database contains three tables:
 
    `python populate_db.py`
 
-10. Start the Flask application:
+10. Start the flask application:
 
-    `python -m flask run`
+   First, set the Flask application:
+   
+   'set FLASK_APP=tvshow.py'
+   
+   Then run Flask:
+   
+   'python -m flask run'
 
 11. Open the local website address displayed in the terminal.
 
