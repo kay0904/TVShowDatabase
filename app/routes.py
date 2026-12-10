@@ -9,7 +9,7 @@ from app.forms import RegisterForm
 import psycopg2
 import os
 #import encryption to hash passwords and compare during user login
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 #Import to generate unique IDs for each TV show added to the database.
 import uuid
 
@@ -171,31 +171,84 @@ def payment():
     return render_template('payment.html',title='Payment',shows=shows)
 
     
-#create an assocaiton for register  
-@app.route('/register', methods=['GET', 'POST'])  
+#Create an association for register
+@app.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegisterForm()
-   
-    if form.validate_on_submit():
-        return redirect('/index')
-   
-    return render_template('register.html', title="Sign up", form = form)
 
-#create an assocaiton for the URL /login
+    if form.validate_on_submit():
+
+        # Check that the email addresses match
+        if form.email.data != form.confirmemail.data:
+            flash("Email addresses do not match.")
+            return render_template('register.html', title="Sign up", form=form)
+
+        # Check that the passwords match
+        if form.password.data != form.confirmpassword.data:
+            flash("Passwords do not match.")
+            return render_template('register.html', title="Sign up", form=form)
+
+        username = form.username.data
+        email = form.email.data
+        password = form.password.data
+
+        # Connect to PostgreSQL
+        conn = db_connect()
+        cur = conn.cursor()
+
+        # Check whether the username or email already exists
+        cur.execute(
+            "SELECT userid FROM users WHERE username = %s OR email = %s",
+            (username, email)
+        )
+
+        existing_user = cur.fetchone()
+
+        if existing_user:
+            cur.close()
+            conn.close()
+            flash("Username or email already exists.")
+            return render_template('register.html', title="Sign up", form=form)
+
+        # Generate a unique user ID
+        user_id = str(uuid.uuid4())
+
+        # Hash the password before storing it
+        hashed_password = generate_password_hash(password)
+
+        # Insert the new user into the database
+        sql = """INSERT INTO users
+                 (userid, username, email, password, account_type)
+                 VALUES (%s, %s, %s, %s, %s)"""
+
+        cur.execute(sql, (user_id,username,email,hashed_password,'User'))
+
+        conn.commit()
+
+        cur.close()
+        conn.close()
+
+        flash("Registration successful! Please log in.")
+        return redirect(url_for('login'))
+
+    return render_template('register.html', title="Sign up", form=form)
+
+
+#Create an association for the URL /login
 @app.route('/login', methods=['GET', 'POST'])
-#create the login page to display web form for user
 def login():
-    #create an instance of a loginform and store in a variable called form
     form = LoginForm()
-         
+
     if form.validate_on_submit():
         username = form.username.data
         password = form.password.data
 
+        # Connect to PostgreSQL
         conn = db_connect()
         cur = conn.cursor()
 
-        sql = "SELECT password FROM users WHERE userid = %s;"
+        # Retrieve the user ID and hashed password
+        sql = "SELECT userid, password FROM users WHERE username = %s"
         cur.execute(sql, (username,))
 
         user_data = cur.fetchone()
@@ -203,22 +256,16 @@ def login():
         cur.close()
         conn.close()
 
-        if user_data and check_password_hash(user_data[0], password):
-            session["user_id"] = username
+        # Verify the entered password against the stored hash
+        if user_data and check_password_hash(user_data[1], password):
+            session["user_id"] = user_data[0]
             flash("Logged in successfully!")
-            return redirect('/index')
+            return redirect(url_for('index'))
         else:
             flash("Invalid username or password.")
-   
-    return render_template('login.html', title="Sign In", form = form)
-    
-   #create an assocation for logout 
-@app.route("/logout")
-def logout():
-    session.clear()
-    flash("You have been logged out.")
-    return redirect(url_for("index"))
-    
+
+    return render_template('login.html', title="Sign In", form=form)
+
     
 #create the database connection
 def db_connect():
