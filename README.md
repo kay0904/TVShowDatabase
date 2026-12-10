@@ -85,7 +85,9 @@ The PostgreSQL database contains three tables:
 
    `pip install -r requirements.txt`
 
-7. Configure the PostgreSQL database and set the `DB_PASSWORD` environment variable to the password for the PostgreSQL user.
+7. Set the PostgreSQL password as an environment variable in Command Prompt (replace `your_postgresql_password` with your actual PostgreSQL password):
+
+   `set DB_PASSWORD=your_postgresql_password`
 
 8. Initialise the database and create the required tables:
 
