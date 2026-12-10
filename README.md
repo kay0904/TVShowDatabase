@@ -69,7 +69,9 @@ The PostgreSQL database contains three tables:
 
 2. Install Python and PostgreSQL.
 
-3. Open Command Prompt in the project directory.
+3. Open Command Prompt and navigate to the project directory:
+
+   `cd path\to\TvShowDatabase`
 
 4. Create a virtual environment:
 
