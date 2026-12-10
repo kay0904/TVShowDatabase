@@ -115,7 +115,7 @@ def payment():
     subscription_prices = {
         'Monthly Basic': 1.99,
         'Monthly Premium': 4.99,
-        ''Two Months Premium': 9.99
+        'Two Months Premium': 9.99
     }
 
     # Process the payment form
