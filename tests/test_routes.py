@@ -1,8 +1,6 @@
-
 #Import necessary packages for testing purposes
 import pytest
-from werkzeug.security import generate_password_hash
-
+from werkzeug.security import generate_password_hash, check_password_hash
 
 #Test method for the TV Show Database homepage
 def test_index_page(client):
@@ -20,14 +18,40 @@ def test_login_page_loads(client):
     
     assert response.status_code == 200
     assert b"Sign In" in response.data
-
-
-#Test method for checking if the login feature works
-def test_login_success(client, mock_db):
-    # Simulate the database returning a hashed password for user Jane
-    hashed_pw = generate_password_hash("secretpassword")
-    mock_db.fetchone.return_value = (hashed_pw,)
     
+# Test method for checking if the registration feature works
+def test_register_success(client, mock_db):
+    # Simulate that the username and email do not already exist
+    mock_db.fetchone.return_value = None
+
+    response = client.post(
+        "/register",
+        data={
+            "username": "Jane",
+            "email": "jane@example.com",
+            "confirmemail": "jane@example.com",
+            "password": "secretpassword",
+            "confirmpassword": "secretpassword"
+        },
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
+    assert b"Registration successful!" in response.data
+
+    # Check that the user was inserted into the database
+    assert mock_db.execute.call_count == 2
+
+    # Check that the inserted password is hashed
+    inserted_data = mock_db.execute.call_args_list[1][0][1]
+    assert check_password_hash(inserted_data[3], "secretpassword")
+
+# Test method for checking if the login feature works
+def test_login_success(client, mock_db):
+    # Simulate the database returning a user ID and hashed password
+    hashed_pw = generate_password_hash("secretpassword")
+    mock_db.fetchone.return_value = ("user123", hashed_pw)
+
     response = client.post(
         "/login",
         data={
@@ -36,17 +60,17 @@ def test_login_success(client, mock_db):
         },
         follow_redirects=True
     )
-    
+
     assert response.status_code == 200
     assert b"Logged in successfully!" in response.data
     with client.session_transaction() as test_session:
-        assert test_session["user_id"] == "Jane"
+        assert test_session["user_id"] == "user123"
 
 #Test method for checking an incorrect login password
 def test_login_invalid_password(client, mock_db):
 
     hashed_pw = generate_password_hash("secretpassword")
-    mock_db.fetchone.return_value = (hashed_pw,)
+    mock_db.fetchone.return_value = ("user123",hashed_pw)
 
     response = client.post(
         "/login",
