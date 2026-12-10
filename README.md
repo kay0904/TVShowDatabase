@@ -39,23 +39,27 @@ The PostgreSQL database contains three tables:
 - **TV_Shows:** Stores TV show information, including title, genre, release date, seasons, episodes and rating.
 - **Payments:** Stores payment records.
 
-## Project Structure
+## Project File Structure
 
 - `app/` - Contains the Flask application.
 - `app/__init__.py` - Initialises the Flask application.
 - `app/routes.py` - Contains the application routes and functionality.
-- `app/templates/` - Contains the HTML templates for the website pages.
-- `app/static/` - Contains the CSS stylesheet.
-- `data/` - Contains the CSV files used to populate the database.
+- `app/templates/` - Contains the HTML/Jinja2 templates for the website pages, including Home, About Us, Login/Register, Search, Add Show and Payment.
+- `app/static/` - Contains the CSS stylesheet used to style the web pages.
+- `data/` - Contains the CSV files used to populate the database, including users, TV shows and payments.
 - `tests/` - Contains automated application tests.
-- `.github/workflows/ci.yml` - Contains the GitHub Actions CI pipeline.
-- `tv_show_database.yml` - Contains the project configuration information.
+- `tests/conftest.py` - Provides the fixtures used during testing.
+- `tests/test_routes.py` - Contains automated tests for the application routes and features.
+- `config.py` - Contains the application's configuration settings.
+- `tvshow.py` - Imports the Flask application instance from the `app` package to provide an entry point for running the application.
+- `tvshow.sql` - Contains the SQL statements used to create or manage the TV Show Database.
 - `initialise_db.py` - Initialises the database tables.
 - `populate_db.py` - Populates the database using CSV files.
-- `requirements.txt` - Lists the required Python packages.
+- `requirements.txt` - Lists the required Python packages for the application and tests.
 - `Dockerfile` - Defines the Docker image configuration.
-- `docker-compose.yml` - Defines the application and database services.
-- `.gitignore` - Excludes files such as environment variables and virtual environment folders from Git.
+- `docker-compose.yml` - Defines the application and database services for Docker Compose.
+- `tv_show_database.yml` - Contains the project configuration information.
+- `.gitignore` - Excludes files such as environment variables, virtual environment folders and cache files from Git.
 - `.env` - Stores local environment variables and database credentials. This file must not be uploaded to GitHub.
 - `README.md` - Provides project information and installation instructions.
 
