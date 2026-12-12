@@ -109,6 +109,20 @@ The PostgreSQL database contains three tables:
 
 11. Open the local website address displayed in the terminal.
 
+## Running the Application with Docker
+
+Before running the application using Docker, open Docker Desktop on your computer and wait for the Docker Engine to start.
+
+The application uses PostgreSQL for database connectivity. The database connection details, including the username, password and database name, are stored in a separate .env file. A dedicated database user is configured for the Flask application.
+
+The .env file contains sensitive database credentials and is excluded from GitHub using .gitignore. It should be created and configured before running the application.
+
+Once Docker is running, navigate to the TV Show Database project folder and enter:
+
+   'docker compose up --build'
+
+This builds the Docker image and starts the web application and PostgreSQL database containers using the configuration in docker-compose.yml.
+
 ## DevOps Implementation
 
 The project includes the following DevOps practices and supporting technologies:
@@ -124,7 +138,7 @@ The project includes the following DevOps practices and supporting technologies:
 
 ## Testing
 
-The application has been tested using Pytest to check its functionality. The automated test suite successfully passed all 13 tests.
+The application has been tested using Pytest to check its functionality. The automated test suite successfully passed all 17 tests.
 
 The GitHub Actions pipeline is configured to run the automated tests when changes are pushed to the main branch or when a pull request is made to the main branch. It also supports manual execution.
 
