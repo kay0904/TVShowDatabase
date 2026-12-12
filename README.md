@@ -44,7 +44,7 @@ The PostgreSQL database contains three tables:
 - `app/` - Contains the Flask application.
 - `app/__init__.py` - Initialises the Flask application.
 - `app/routes.py` - Contains the application routes and functionality.
-- `app/templates/` - Contains the HTML/Jinja2 templates for the website pages, including Home, About Us, Login/Register, Search, Add Show and Payment.
+- `app/templates/` - Contains the HTML/Jinja2 templates for the website pages, including `base.html`, Home, About Us, Login/Register, Search, Add Show and Payment.
 - `app/static/` - Contains the CSS stylesheet used to style the web pages.
 - `data/` - Contains the CSV files used to populate the database, including users, TV shows and payments.
 - `tests/` - Contains automated application tests.
