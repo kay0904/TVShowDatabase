@@ -115,7 +115,7 @@ Before running the application using Docker, open Docker Desktop on your compute
 
 The application uses PostgreSQL for database connectivity. The database connection details, including the username, password and database name, are stored in a separate .env file. A dedicated database user is configured for the Flask application.
 
-The .env file contains sensitive database credentials and is excluded from GitHub using .gitignore. It should be created and configured before running the application.
+The .env file contains sensitive database credentials and is excluded from GitHub using .gitignore. It must be created and configured locally before running the application with Docker."
 
 Once Docker is running, navigate to the TV Show Database project folder and enter:
 
